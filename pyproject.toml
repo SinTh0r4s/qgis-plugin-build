@@ -1,5 +1,5 @@
 [project]
-name = "qgis-build-backend"
+name = "qgis-plugin-build"
 dynamic = ["version"]
 description = "Builds and uploads QGIS plugins. All plugin metadata comes from pyproject.toml."
 readme = "README.md"
@@ -18,14 +18,14 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/SinTh0r4s/qgis-build-backend"
-Issues = "https://github.com/SinTh0r4s/qgis-build-backend/issues"
+Repository = "https://github.com/SinTh0r4s/qgis-plugin-build"
+Issues = "https://github.com/SinTh0r4s/qgis-plugin-build/issues"
 
 [project.scripts]
-qgis-plugin-publish = "qgis_build_backend._upload._cli:app"
+qgis-plugin-publish = "qgis_plugin_build._upload._cli:app"
 
 [project.entry-points.hatch]
-qgis-plugin-build = "qgis_build_backend._build._hooks"
+qgis-plugin-build = "qgis_plugin_build._build._hooks"
 
 [dependency-groups]
 dev = [
@@ -42,7 +42,7 @@ requires = ["hatchling>=1.31.0,<2.0.0", "versioningit>=3.3.0,<4.0.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/qgis_build_backend"]
+packages = ["src/qgis_plugin_build"]
 
 [tool.hatch.version]
 source = "versioningit"
@@ -167,5 +167,5 @@ omit = [
 ]
 
 [tool.coverage.html]
-title = "[Coverage] qgis-build-backend"
+title = "[Coverage] qgis-plugin-build"
 skip_covered = true

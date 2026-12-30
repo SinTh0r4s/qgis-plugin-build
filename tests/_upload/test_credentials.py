@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from qgis_build_backend._upload._credentials import Login, Token, select_credentials
+from qgis_plugin_build._upload._credentials import Login, Token, select_credentials
 
 
 def test_selects_token() -> None:

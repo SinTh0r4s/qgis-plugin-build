@@ -7,8 +7,8 @@ import pytest
 from hatchling.metadata.core import ProjectMetadata
 from hatchling.plugin.manager import PluginManager
 
-from qgis_build_backend._build._metadata_txt import render_metadata_txt
-from qgis_build_backend._build._options import load_options
+from qgis_plugin_build._build._metadata_txt import render_metadata_txt
+from qgis_plugin_build._build._options import load_options
 
 if TYPE_CHECKING:
     from tests._build.conftest import PluginProject

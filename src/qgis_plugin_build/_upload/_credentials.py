@@ -3,7 +3,7 @@ from __future__ import annotations
 from pydantic import BaseModel
 from typani import Err, Ok, Result
 
-from qgis_build_backend._upload._error import UploadError
+from qgis_plugin_build._upload._error import UploadError
 
 
 class Token(BaseModel):

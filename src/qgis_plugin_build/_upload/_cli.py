@@ -9,8 +9,8 @@ from typing import Annotated, Final
 import typer
 from typani import Err
 
-from qgis_build_backend._upload._credentials import select_credentials
-from qgis_build_backend._upload._upload import upload
+from qgis_plugin_build._upload._credentials import select_credentials
+from qgis_plugin_build._upload._upload import upload
 
 app = typer.Typer(no_args_is_help=True)
 

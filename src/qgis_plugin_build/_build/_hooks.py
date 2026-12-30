@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from hatchling.plugin import hookimpl
 
-from qgis_build_backend._build._builder import QgisBuilder
+from qgis_plugin_build._build._builder import QgisBuilder
 
 
 @hookimpl

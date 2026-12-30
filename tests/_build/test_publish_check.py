@@ -5,8 +5,8 @@ from zipfile import ZipFile
 
 import pytest
 
-from qgis_build_backend._build import _publish_check
-from qgis_build_backend._build._publish_check import find_publish_problems
+from qgis_plugin_build._build import _publish_check
+from qgis_plugin_build._build._publish_check import find_publish_problems
 
 if TYPE_CHECKING:
     from pathlib import Path

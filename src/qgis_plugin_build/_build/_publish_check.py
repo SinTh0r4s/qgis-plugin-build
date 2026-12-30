@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 from typani import Err, Ok, Result
 
-from qgis_build_backend._build._error import BuildError
+from qgis_plugin_build._build._error import BuildError
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -19,9 +19,9 @@ _FORBIDDEN: Final[re.Pattern[str]] = re.compile(r"(^|/)(__MACOSX|__pycache__|\.g
 _REQUIRED_FIELDS: Final[dict[str, str]] = {
     "name": "name in [project]",
     "description": "description in [project]",
-    "about": "about in [tool.qgis-build-backend]",
+    "about": "about in [tool.qgis-plugin-build]",
     "version": "version in [project]",
-    "qgisMinimumVersion": "qgis-minimum-version in [tool.qgis-build-backend]",
+    "qgisMinimumVersion": "qgis-minimum-version in [tool.qgis-plugin-build]",
     "author": "authors in [project]",
     "email": "authors in [project]",
     "homepage": "Homepage in [project.urls]",

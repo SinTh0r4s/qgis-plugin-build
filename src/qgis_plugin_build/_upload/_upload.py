@@ -11,8 +11,8 @@ from zipfile import ZipFile, is_zipfile
 import httpx
 from typani import Err, Ok, Result
 
-from qgis_build_backend._upload._credentials import Login, Token
-from qgis_build_backend._upload._error import UploadError
+from qgis_plugin_build._upload._credentials import Login, Token
+from qgis_plugin_build._upload._error import UploadError
 
 if TYPE_CHECKING:
     from pathlib import Path

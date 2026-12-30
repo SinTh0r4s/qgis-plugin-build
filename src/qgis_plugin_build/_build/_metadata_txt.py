@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, Final
 if TYPE_CHECKING:
     from hatchling.metadata.core import CoreMetadata
 
-    from qgis_build_backend._build._options import Options
+    from qgis_plugin_build._build._options import Options
 
 # https://packaging.python.org/en/latest/specifications/well-known-project-urls/
 _HOMEPAGE: Final[set[str]] = {"homepage"}

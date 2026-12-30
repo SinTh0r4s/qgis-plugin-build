@@ -9,11 +9,11 @@ from hatchling.builders.plugin.interface import BuilderInterface
 from hatchling.plugin.manager import PluginManager
 from typani import Err, Ok, Result, propagate
 
-from qgis_build_backend._build._archive import write_zip
-from qgis_build_backend._build._error import BuildError
-from qgis_build_backend._build._generated_files import generate_files
-from qgis_build_backend._build._options import Options, load_options
-from qgis_build_backend._build._publish_check import find_publish_problems
+from qgis_plugin_build._build._archive import write_zip
+from qgis_plugin_build._build._error import BuildError
+from qgis_plugin_build._build._generated_files import generate_files
+from qgis_plugin_build._build._options import Options, load_options
+from qgis_plugin_build._build._publish_check import find_publish_problems
 
 if TYPE_CHECKING:
     from collections.abc import Callable

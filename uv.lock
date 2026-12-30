@@ -627,7 +627,7 @@ wheels = [
 ]
 
 [[package]]
-name = "qgis-build-backend"
+name = "qgis-plugin-build"
 source = { editable = "." }
 dependencies = [
     { name = "hatchling" },

@@ -7,9 +7,9 @@ from zipfile import ZipFile
 import pytest
 from hatchling.plugin.manager import PluginManager
 
-from qgis_build_backend._build import _hooks
-from qgis_build_backend._build._builder import QgisBuilder
-from qgis_build_backend._build._options import Options
+from qgis_plugin_build._build import _hooks
+from qgis_plugin_build._build._builder import QgisBuilder
+from qgis_plugin_build._build._options import Options
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -110,7 +110,7 @@ def test_explains_invalid_options(plugin: PluginProject) -> None:
         plugin.build()
 
     assert error.value.code == (
-        "Invalid [tool.qgis-build-backend] in pyproject.toml:\n"
+        "Invalid [tool.qgis-plugin-build] in pyproject.toml:\n"
         "  about: is required\n"
         f"    {Options.model_fields['about'].description}\n"
         "  inject-qpip: Input should be a valid boolean, unable to interpret input\n"

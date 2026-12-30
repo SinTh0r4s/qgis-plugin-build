@@ -4,9 +4,9 @@ from typing import TYPE_CHECKING
 
 from typani import Err, Ok, Result, propagate
 
-from qgis_build_backend._build._error import BuildError
-from qgis_build_backend._build._metadata_txt import render_metadata_txt
-from qgis_build_backend._build._options import Options
+from qgis_plugin_build._build._error import BuildError
+from qgis_plugin_build._build._metadata_txt import render_metadata_txt
+from qgis_plugin_build._build._options import Options
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -61,7 +61,7 @@ def _select_license(files: list[str], primary: Path | None) -> Result[str | None
         return Err(
             BuildError(
                 message=f"Found several license files: {found}\n"
-                "Set primary-license in [tool.qgis-build-backend], or narrow down license-files in [project].\n"
+                "Set primary-license in [tool.qgis-plugin-build], or narrow down license-files in [project].\n"
                 f"  primary-license: {Options.model_fields['primary_license'].description}"
             )
         )

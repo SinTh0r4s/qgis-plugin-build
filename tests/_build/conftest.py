@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from qgis_build_backend._build._builder import QgisBuilder
+from qgis_plugin_build._build._builder import QgisBuilder
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,7 +25,7 @@ Homepage = "https://example.com"
 Repository = "https://example.com/code"
 "Bug Tracker" = "https://example.com/issues"
 
-[tool.qgis-build-backend]
+[tool.qgis-plugin-build]
 source = "src"
 about = "Counts all trees in a picture"
 qgis-minimum-version = "4.0"
@@ -48,7 +48,7 @@ class PluginProject:
 
     @property
     def options(self) -> dict[str, Any]:
-        return self.pyproject["tool"]["qgis-build-backend"]
+        return self.pyproject["tool"]["qgis-plugin-build"]
 
     def write(self, path: str, content: str) -> None:
         file = self.root / path

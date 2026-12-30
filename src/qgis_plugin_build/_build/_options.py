@@ -6,13 +6,13 @@ from typing import Annotated, Any, ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from typani import Err, Ok, Result
 
-from qgis_build_backend._build._error import BuildError
+from qgis_plugin_build._build._error import BuildError
 
 type QgisVersion = Annotated[str, Field(pattern=r"^\d+\.\d+(\.\d+)?$")]
 
 
 class Options(BaseModel):
-    """The table [tool.qgis-build-backend] in pyproject.toml."""
+    """The table [tool.qgis-plugin-build] in pyproject.toml."""
 
     model_config: ClassVar[ConfigDict] = ConfigDict(
         alias_generator=lambda name: name.replace("_", "-"),  # primary_license <-> primary-license
@@ -80,11 +80,11 @@ class Options(BaseModel):
 
 def load_options(pyproject: dict[str, Any]) -> Result[Options, BuildError]:
     try:
-        return Ok(Options.model_validate(pyproject.get("tool", {}).get("qgis-build-backend", {})))
+        return Ok(Options.model_validate(pyproject.get("tool", {}).get("qgis-plugin-build", {})))
     except ValidationError as error:
         messages = {"extra_forbidden": "unknown option", "missing": "is required"}
         descriptions = {field.alias: field.description for field in Options.model_fields.values()}
-        lines = ["Invalid [tool.qgis-build-backend] in pyproject.toml:"]
+        lines = ["Invalid [tool.qgis-plugin-build] in pyproject.toml:"]
         for item in error.errors():
             option = ".".join(map(str, item["loc"]))
             lines.append(f"  {option}: {messages.get(item['type'], item['msg'])}")
