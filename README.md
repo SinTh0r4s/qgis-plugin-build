@@ -15,6 +15,7 @@ Builds a QGIS plugin zip from your `pyproject.toml` and uploads it to the [QGIS 
 
 This is a plugin for [hatchling](https://hatch.pypa.io), which adds the build target `qgis-plugin-build`. A regular build backend can't do this, because Python build tools only accept wheels and source distributions.
 
+
 ## Quick start
 
 Add the package to your development dependencies with `uv add --group dev qgis-plugin-build` and describe your plugin in `pyproject.toml`:
