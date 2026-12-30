@@ -71,7 +71,7 @@ cog.outl()
 | `package-name` |  | Name of the plugin folder. If not set, the project name with underscores is used. QGIS identifies the plugin by it, so don't change it after the first upload. |
 | `primary-license` |  | License file that is added to the zip as LICENSE, the only name the QGIS plugin repository accepts. Only needed if the project has several license files. The others are added to the folder licenses. |
 | `changelog` |  | Text file, such as "CHANGELOG.md". Its content is shown as changelog in QGIS. |
-| `icon` |  | Path of the plugin icon inside the source folder. |
+| `icon` |  | Path of the plugin icon, starting at the project root, such as "icon.png". An icon outside the source folder is added to the top level of the plugin folder. |
 | `category` |  | QGIS menu the plugin belongs to: Raster, Vector, Database, Mesh or Web. |
 | `plugin-dependencies` | `[]` | Other QGIS plugins that QGIS installs together with this one. |
 | `inject-qpip` | `true` | Adds the QGIS plugin qpip to plugin-dependencies if the project has Python dependencies. qpip installs them in QGIS. Set it to false if you provide them in another way. |
@@ -96,6 +96,7 @@ exclude = ["Makefile", "*.ts"]
 - **`requirements.txt`** with the `dependencies` of the project, if there are any. The plugin qpip installs them in QGIS, so it is added to the plugin dependencies.
 - **`LICENSE`**. A single license file is renamed. If there are several, `primary-license` selects one, and the others go into `licenses/`.
 - **The readme** of the project.
+- **The icon**, if it is outside of the source folder. A file with the same name at the top level of the source folder is ignored with a warning.
 
 The same input always gives the same zip. File dates are fixed and can be set with `SOURCE_DATE_EPOCH`.
 

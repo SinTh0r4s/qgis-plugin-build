@@ -30,7 +30,7 @@ def render_metadata_txt(project: CoreMetadata, version: str, options: Options, c
         "tracker": _find_url(project.urls, _TRACKER),
         "tags": ", ".join(project.keywords),
         "category": options.category,
-        "icon": options.icon,
+        "icon": options.icon_in_plugin,
         "experimental": str(options.experimental),
         "deprecated": str(options.deprecated),
         "server": str(options.server),

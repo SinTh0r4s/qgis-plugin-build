@@ -26,13 +26,14 @@ def generate_files(
     if project.readme_path:
         readme = root / project.readme_path
         files[readme.name] = readme.read_bytes()
+    files |= _read_icon(root, options).unwrap()
     primary_license = _select_license(project.license_files, options.primary_license).unwrap()
     for file in project.license_files:
         files["LICENSE" if file == primary_license else f"licenses/{file}"] = (root / file).read_bytes()
     return Ok(files)
 
 
-def _read_changelog(root: Path, changelog: str | None) -> Result[str | None, BuildError]:
+def _read_changelog(root: Path, changelog: Path | None) -> Result[str | None, BuildError]:
     if changelog is None:
         return Ok(None)
     file = root / changelog
@@ -41,10 +42,21 @@ def _read_changelog(root: Path, changelog: str | None) -> Result[str | None, Bui
     return Ok(file.read_text(encoding="utf-8"))
 
 
-def _select_license(files: list[str], primary: str | None) -> Result[str | None, BuildError]:
+def _read_icon(root: Path, options: Options) -> Result[dict[str, bytes], BuildError]:
+    if options.icon is None:
+        return Ok({})
+    file = root / options.icon
+    if not file.is_file():
+        return Err(BuildError(message=f"Icon not found: {file}"))
+    if file.is_relative_to(root / options.source):
+        return Ok({})  # already collected with the source folder
+    return Ok({file.name: file.read_bytes()})
+
+
+def _select_license(files: list[str], primary: Path | None) -> Result[str | None, BuildError]:
     found = ", ".join(files) or "none"
-    if primary is not None and primary not in files:
-        return Err(BuildError(message=f"primary-license {primary!r} is not one of the license files. Found: {found}"))
+    if primary is not None and primary.as_posix() not in files:
+        return Err(BuildError(message=f"primary-license '{primary}' is not one of the license files. Found: {found}"))
     if primary is None and len(files) > 1:
         return Err(
             BuildError(
@@ -53,4 +65,4 @@ def _select_license(files: list[str], primary: str | None) -> Result[str | None,
                 f"  primary-license: {Options.model_fields['primary_license'].description}"
             )
         )
-    return Ok(primary or next(iter(files), None))
+    return Ok(primary.as_posix() if primary else next(iter(files), None))

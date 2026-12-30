@@ -137,6 +137,39 @@ def test_missing_changelog(plugin: PluginProject) -> None:
         plugin.build()
 
 
+@pytest.mark.parametrize(
+    ("icon", "expected"),
+    [("icon.png", "icon.png"), ("images/icon.png", "icon.png"), ("src/gui/icon.png", "gui/icon.png")],
+)
+def test_icon_path_starts_at_the_project_root(
+    plugin: PluginProject, icon: str, expected: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    plugin.write(icon, "tree")
+    plugin.options["icon"] = icon
+
+    files = read_zip(plugin.build())
+
+    assert [name for name, content in files.items() if content == "tree"] == [f"my_plugin/{expected}"]
+    assert f"icon={expected}\n" in files["my_plugin/metadata.txt"]
+    assert not capsys.readouterr().err
+
+
+def test_icon_replaces_file_with_same_name_in_source(plugin: PluginProject, capsys: pytest.CaptureFixture[str]) -> None:
+    plugin.write("images/icon.png", "from root")
+    plugin.write("src/icon.png", "from source")
+    plugin.options["icon"] = "images/icon.png"
+
+    assert read_zip(plugin.build())["my_plugin/icon.png"] == "from root"
+    assert "IGNORED src/icon.png!" in capsys.readouterr().err
+
+
+def test_missing_icon(plugin: PluginProject) -> None:
+    plugin.options["icon"] = "icon.png"
+
+    with pytest.raises(SystemExit, match="Icon not found"):
+        plugin.build()
+
+
 def test_single_license_is_renamed(plugin: PluginProject) -> None:
     (plugin.root / "LICENSE").rename(plugin.root / "COPYING.txt")
 

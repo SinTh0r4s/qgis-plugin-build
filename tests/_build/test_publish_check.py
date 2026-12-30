@@ -33,7 +33,9 @@ def test_reports_missing_metadata(plugin: PluginProject) -> None:
 
 def test_reports_invalid_plugin(plugin: PluginProject) -> None:
     plugin.write("src/__init__.py", "")
-    plugin.options.update({"package-name": "my-plugin", "icon": "icon.png"})
+    plugin.write("src/icon.png", "")
+    plugin.options.update({"package-name": "my-plugin", "icon": "src/icon.png"})
+    plugin.pyproject["tool"]["hatch"] = {"build": {"exclude": ["icon.png"]}}
 
     assert find_publish_problems(plugin.build()) == [
         "The folder name 'my-plugin' is not a valid Python name",

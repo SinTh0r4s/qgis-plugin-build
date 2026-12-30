@@ -33,7 +33,7 @@ class QgisBuilder(BuilderInterface[BuilderConfig, PluginManager]):
     @override
     def target_config(self) -> dict[str, Any]:
         """Hatchling collects the files, so its own options such as exclude work as well."""
-        source = load_options(self.metadata.config).map(lambda options: [options.source]).unwrap_or([])
+        source = load_options(self.metadata.config).map(lambda options: [options.source.as_posix()]).unwrap_or([])
         return {"only-include": source, "sources": source, **super().target_config}
 
     def _build_or_exit(self, directory: str, **_build_data: object) -> str:
@@ -66,7 +66,7 @@ class QgisBuilder(BuilderInterface[BuilderConfig, PluginManager]):
             name = Path(file.distribution_path).as_posix()
             if name.lower() in reserved:
                 self.app.display_warning(
-                    f"WARNING: IGNORED {options.source}/{name}! "
+                    f"WARNING: IGNORED {options.source.as_posix()}/{name}! "
                     "This file is generated or taken from the project root. Remove it from the source folder."
                 )
             else:
