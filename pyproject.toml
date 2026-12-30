@@ -22,10 +22,10 @@ Repository = "https://github.com/SinTh0r4s/qgis-build-backend"
 Issues = "https://github.com/SinTh0r4s/qgis-build-backend/issues"
 
 [project.scripts]
-qgis-build-backend = "qgis_build_backend._cli:app"
+qgis-plugin-publish = "qgis_build_backend._upload._cli:app"
 
 [project.entry-points.hatch]
-qgis = "qgis_build_backend._hooks"
+qgis-plugin-build = "qgis_build_backend._build._hooks"
 
 [dependency-groups]
 dev = [
@@ -36,10 +36,6 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]
-
-[tool.uv]
-# Install only the dependencies. Otherwise uv sync would build the package, which fails until git tracks the project.
-package = false
 
 [build-system]
 requires = ["hatchling>=1.31.0,<2.0.0", "versioningit>=3.3.0,<4.0.0"]
@@ -63,6 +59,7 @@ distance-dirty = "{base_version}.post{distance}+dirty.{vcs_name}.{rev}.{build_da
 
 [tool.ruff]
 line-length = 120
+exclude = []  # ruff skips every folder named _build by default. Files ignored by git are still skipped
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -80,12 +77,13 @@ required-imports = ["from __future__ import annotations"]
 
 [tool.ruff.lint.flake8-type-checking]
 runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+runtime-evaluated-decorators = ["typer.Typer.command"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S106"]  # asserts and fake passwords
 ".github/scripts/**" = ["INP001"]
 
 [tool.basedpyright]
@@ -161,6 +159,7 @@ branch = true
 [tool.coverage.report]
 skip_covered = true
 exclude_also = [
+    '\A(?s:.*# pragma: exclude file.*)\Z',
     "@abstractmethod",
 ]
 omit = [

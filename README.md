@@ -13,7 +13,7 @@
 
 Builds a QGIS plugin zip from your `pyproject.toml` and uploads it to the [QGIS plugin repository](https://plugins.qgis.org). You don't write a `metadata.txt` anymore. It is generated.
 
-This is a plugin for [hatchling](https://hatch.pypa.io), which adds the build target `qgis`. A regular build backend can't do this, because Python build tools only accept wheels and source distributions.
+This is a plugin for [hatchling](https://hatch.pypa.io), which adds the build target `qgis-plugin-build`. A regular build backend can't do this, because Python build tools only accept wheels and source distributions.
 
 ## Quick start
 
@@ -41,7 +41,7 @@ about = "Counts all trees in an aerial picture."
 qgis-minimum-version = "4.0"
 ```
 
-Then run `hatchling build -t qgis`. The zip is written to `dist/`. Install it in QGIS with *Plugins > Manage and Install Plugins > Install from ZIP*.
+Then run `hatchling build -t qgis-plugin-build`. The zip is written to `dist/`. Install it in QGIS with *Plugins > Manage and Install Plugins > Install from ZIP*.
 
 You always get a zip that you can test locally. If the QGIS plugin repository would reject it, the build prints a warning that lists what is missing.
 
@@ -68,7 +68,7 @@ These belong in `[tool.qgis-build-backend]`. Only the first three are required.
 To leave files out, use hatchling's own options. Files ignored by git are left out by default.
 
 ```toml
-[tool.hatch.build.targets.qgis]
+[tool.hatch.build.targets.qgis-plugin-build]
 exclude = ["Makefile", "*.ts"]
 ```
 
@@ -85,10 +85,10 @@ The same input always gives the same zip. File dates are fixed and can be set wi
 ## Upload
 
 ```
-qgis-build-backend upload dist/my-plugin-1.0.zip
+qgis-plugin-publish dist/my-plugin-1.0.zip
 ```
 
-Pass either `--token`, or `--username` and `--password`. The environment variables `QGIS_PLUGIN_TOKEN`, `QGIS_PLUGIN_USERNAME` and `QGIS_PLUGIN_PASSWORD` keep them out of your shell history. A zip that isn't ready for the repository is refused.
+Pass either `--token`, or `--username` and `--password`. The environment variables `QGIS_PLUGIN_TOKEN`, `QGIS_PLUGIN_USERNAME` and `QGIS_PLUGIN_PASSWORD` keep them out of your shell history. The repository checks the zip and refuses it if something is missing. The build warns you about the same problems.
 
 > [!NOTE]
 > A token belongs to one plugin that already exists. Upload the first version with username and password.
@@ -98,9 +98,6 @@ Pass either `--token`, or `--username` and `--password`. The environment variabl
 ## Development
 
 Download this repository and run `uv sync` inside of it, and you are ready to go! Run `poe pre-commit install` if you want to activate pre-commit-hooks.
-
-> [!TIP]
-> `uv sync` installs only the dependencies, not the package itself. Use `uv run --with-editable . qgis-build-backend` to try the command line tool.
 
 ### Commands
 
