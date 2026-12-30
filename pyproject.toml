@@ -1,0 +1,172 @@
+[project]
+name = "qgis-build-backend"
+dynamic = ["version"]
+description = "Builds and uploads QGIS plugins. All plugin metadata comes from pyproject.toml."
+readme = "README.md"
+authors = [
+    { name = "SinTh0r4s" }
+]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "hatchling>=1.31.0,<2.0.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.14.4",
+    "typani>=0.2.3",
+    "typer>=0.33.0",
+]
+
+[project.urls]
+Repository = "https://github.com/SinTh0r4s/qgis-build-backend"
+Issues = "https://github.com/SinTh0r4s/qgis-build-backend/issues"
+
+[project.scripts]
+qgis-build-backend = "qgis_build_backend._cli:app"
+
+[project.entry-points.hatch]
+qgis = "qgis_build_backend._hooks"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.3",
+    "cogapp>=3.6.1",
+    "coverage>=7.18.1",
+    "pre-commit-uv>=4.4.7",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.uv]
+# Install only the dependencies. Otherwise uv sync would build the package, which fails until git tracks the project.
+package = false
+
+[build-system]
+requires = ["hatchling>=1.31.0,<2.0.0", "versioningit>=3.3.0,<4.0.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qgis_build_backend"]
+
+[tool.hatch.version]
+source = "versioningit"
+
+[tool.versioningit.vcs]
+method = "git"
+match = ["v[0-9]*.[0-9]*.[0-9]*"]  # same tags as in .github/workflows/pypi-release.yml
+default-tag = "0.0.0"
+
+[tool.versioningit.format]
+distance = "{base_version}.post{distance}+{vcs_name}.{rev}"
+dirty = "{base_version}+dirty.{vcs_name}.{rev}.{build_date:%Y%m%d}"
+distance-dirty = "{base_version}.post{distance}+dirty.{vcs_name}.{rev}.{build_date:%Y%m%d}"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",
+    "CPY",
+    "D",
+    "DOC",
+    "E501", # formatting does what it can, but it won't succeed every time
+    "TD",
+]
+
+[tool.ruff.lint.isort]
+required-imports = ["from __future__ import annotations"]
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = ["pydantic.BaseModel"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+".github/scripts/**" = ["INP001"]
+
+[tool.basedpyright]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "strict"
+reportUnusedImport = "none"  # reported by ruff
+reportPrivateUsage = "none"  # reported by ruff
+
+[tool.poe]
+executor = "uv"
+
+[tool.poe.tasks.format]
+help = "Formats the entire code base with ruff"
+cmd = "ruff format"
+
+[tool.poe.tasks.lint]
+help = "Lints the entire code base with ruff"
+cmd = "ruff check"
+
+[tool.poe.tasks.lint-typani]
+help = "Lints the entire code base with typani to guard against issues with it's functional toolkit"
+shell = 'typani lint $(git ls-files --cached --others --exclude-standard "*.py")'
+
+[tool.poe.tasks.fix]
+help = "Ruff fixes all safely fixable issues"
+cmd = "ruff check --fix"
+
+[tool.poe.tasks.fix-unsafe]
+help = "Ruff fixes issues should work, but have breaking edgecases (risky)"
+cmd = "ruff check --fix --unsafe-fixes"
+
+[tool.poe.tasks.type]
+help = "Static type checks via basedpyright"
+cmd = "basedpyright"
+
+[tool.poe.tasks.test]
+help = "Run unit tests and collect coverage information"
+cmd = "coverage run -m pytest"
+
+[tool.poe.tasks.coverage]
+help = "Show coverage report in terminal"
+cmd = "coverage report"
+
+[tool.poe.tasks.coverage-html]
+help = "Renders html coverage report. It will update the existing report such that a reload in the browser will display the new report"
+cmd = "coverage html"
+
+[tool.poe.tasks.coverage-html-show]
+help = "Opens the HTML report"
+cmd = 'python -c "import pathlib, webbrowser; webbrowser.open(pathlib.Path(\"htmlcov/index.html\").resolve().as_uri())"'
+
+[tool.poe.tasks.verify-coverage]
+help = "Run unit tests and require 100% coverage (primarily for CI)"
+sequence = ["test", "coverage --fail-under=100"]
+
+[tool.poe.tasks.pre-commit]
+help = "Forwards additional parameters to pre-commit CLI. Eg. `pre-commit install` activates the configured pre-commit-hooks"
+cmd = "pre-commit"
+
+[tool.poe.tasks.update-readme]
+help = "Updates the generated sections in README.md"
+cmd = "cog -r README.md"
+
+[tool.pytest]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = ["-v", "--color=yes"]
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+skip_covered = true
+exclude_also = [
+    "@abstractmethod",
+]
+omit = [
+    "tests/**/*",
+]
+
+[tool.coverage.html]
+title = "[Coverage] qgis-build-backend"
+skip_covered = true
