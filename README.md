@@ -47,23 +47,40 @@ You always get a zip that you can test locally. If the QGIS plugin repository wo
 
 ## Options
 
-These belong in `[tool.qgis-build-backend]`. Only the first three are required.
+These belong in `[tool.qgis-build-backend]`.
 
-| Option | Description |
-|---|---|
-| `source` | Folder with the plugin code. Its content becomes the plugin folder in the zip |
-| `about` | Long description of the plugin |
-| `qgis-minimum-version` | Oldest supported QGIS version, such as `"4.0"` |
-| `qgis-maximum-version` | Newest supported QGIS version. QGIS assumes the last release of the same major version by default |
-| `display-name` | Name shown in QGIS. Default: the project name |
-| `package-name` | Name of the plugin folder. Default: the project name with underscores. QGIS identifies your plugin by it, so don't change it after the first upload |
-| `primary-license` | License file that becomes `LICENSE`. Required if the project has several license files |
-| `changelog` | Text file that is copied into the changelog field of `metadata.txt` |
-| `icon` | Path of the icon inside the source folder |
-| `category` | `Raster`, `Vector`, `Database`, `Mesh` or `Web` |
-| `plugin-dependencies` | List of other QGIS plugins that have to be installed |
-| `inject-qpip` | Set to `false` to not add [qpip](https://plugins.qgis.org/plugins/a00_qpip/) to the plugin dependencies. Default: `true` |
-| `experimental`, `deprecated`, `server`, `has-processing-provider` | Flags for `metadata.txt`. Default: `false` |
+<!-- [[[cog
+import json
+
+from qgis_build_backend._build._options import Options
+
+cog.outl("\n| Option | Default | Description |\n|---|---|---|")
+for field in Options.model_fields.values():
+    default = "**required**" if field.is_required() else "" if field.default is None else f"`{json.dumps(field.default)}`"
+    cog.outl(f"| `{field.alias}` | {default} | {field.description} |")
+cog.outl()
+]]] -->
+
+| Option | Default | Description |
+|---|---|---|
+| `source` | **required** | Folder with the plugin code. Its content becomes the plugin folder in the zip. |
+| `about` | **required** | Long description of the plugin. The short one is description in [project]. |
+| `qgis-minimum-version` | **required** | Oldest supported QGIS version, such as "4.0". |
+| `qgis-maximum-version` |  | Newest supported QGIS version, such as "4.99". If not set, QGIS assumes all versions with the same major version. |
+| `display-name` |  | Plugin name shown in QGIS. If not set, the project name is used. |
+| `package-name` |  | Name of the plugin folder. If not set, the project name with underscores is used. QGIS identifies the plugin by it, so don't change it after the first upload. |
+| `primary-license` |  | License file that is added to the zip as LICENSE, the only name the QGIS plugin repository accepts. Only needed if the project has several license files. The others are added to the folder licenses. |
+| `changelog` |  | Text file, such as "CHANGELOG.md". Its content is shown as changelog in QGIS. |
+| `icon` |  | Path of the plugin icon inside the source folder. |
+| `category` |  | QGIS menu the plugin belongs to: Raster, Vector, Database, Mesh or Web. |
+| `plugin-dependencies` | `[]` | Other QGIS plugins that QGIS installs together with this one. |
+| `inject-qpip` | `true` | Adds the QGIS plugin qpip to plugin-dependencies if the project has Python dependencies. qpip installs them in QGIS. Set it to false if you provide them in another way. |
+| `experimental` | `false` | Marks this version as experimental. QGIS hides it unless the user allows experimental plugins. |
+| `deprecated` | `false` | Marks the whole plugin as deprecated, not only this version. |
+| `server` | `false` | The plugin has an interface for QGIS Server. |
+| `has-processing-provider` | `false` | The plugin adds algorithms to the QGIS processing toolbox. |
+
+<!-- [[[end]]] -->
 
 To leave files out, use hatchling's own options. Files ignored by git are left out by default.
 
