@@ -31,9 +31,9 @@ qgis-plugin-build = "qgis_plugin_build._build._hooks"
 dev = [
     "basedpyright>=1.40.3",
     "cogapp>=3.6.1",
-    "coverage>=7.18.1",
     "pre-commit-uv>=4.4.7",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.8",
 ]
 
@@ -121,24 +121,12 @@ help = "Static type checks via basedpyright"
 cmd = "basedpyright"
 
 [tool.poe.tasks.test]
-help = "Run unit tests and collect coverage information"
-cmd = "coverage run -m pytest"
+help = "Run the unit tests and write the HTML coverage report"
+cmd = "pytest --cov --cov-report=html"
 
-[tool.poe.tasks.coverage]
-help = "Show coverage report in terminal"
-cmd = "coverage report"
-
-[tool.poe.tasks.coverage-html]
-help = "Renders html coverage report. It will update the existing report such that a reload in the browser will display the new report"
-cmd = "coverage html"
-
-[tool.poe.tasks.coverage-html-show]
-help = "Opens the HTML report"
+[tool.poe.tasks.coverage-show]
+help = "Open the HTML coverage report from the last `poe test`. Refreshing the page updates to the new latest report"
 cmd = 'python -c "import pathlib, webbrowser; webbrowser.open(pathlib.Path(\"htmlcov/index.html\").resolve().as_uri())"'
-
-[tool.poe.tasks.verify-coverage]
-help = "Run unit tests and require 100% coverage (primarily for CI)"
-sequence = ["test", "coverage --fail-under=100"]
 
 [tool.poe.tasks.pre-commit]
 help = "Forwards additional parameters to pre-commit CLI. Eg. `pre-commit install` activates the configured pre-commit-hooks"

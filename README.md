@@ -141,11 +141,8 @@ cog.outl()
 | `fix` | Ruff fixes all safely fixable issues |
 | `fix-unsafe` | Ruff fixes issues should work, but have breaking edgecases (risky) |
 | `type` | Static type checks via basedpyright |
-| `test` | Run unit tests and collect coverage information |
-| `coverage` | Show coverage report in terminal |
-| `coverage-html` | Renders html coverage report. It will update the existing report such that a reload in the browser will display the new report |
-| `coverage-html-show` | Opens the HTML report |
-| `verify-coverage` | Run unit tests and require 100% coverage (primarily for CI) |
+| `test` | Run the unit tests and write the HTML coverage report |
+| `coverage-show` | Open the HTML coverage report from the last `poe test`. Refreshing the page updates to the new latest report |
 | `pre-commit` | Forwards additional parameters to pre-commit CLI. Eg. `pre-commit install` activates the configured pre-commit-hooks |
 | `update-readme` | Updates the generated sections in README.md |
 
