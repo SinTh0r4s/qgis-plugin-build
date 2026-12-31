@@ -97,27 +97,27 @@ reportPrivateUsage = "none"  # reported by ruff
 executor = "uv"
 
 [tool.poe.tasks.format]
-help = "Formats the entire code base with ruff"
+help = "Format all files with ruff"
 cmd = "ruff format"
 
 [tool.poe.tasks.lint]
-help = "Lints the entire code base with ruff"
+help = "Lint all files with ruff"
 cmd = "ruff check"
 
 [tool.poe.tasks.lint-typani]
-help = "Lints the entire code base with typani to guard against issues with it's functional toolkit"
-shell = 'typani lint $(git ls-files --cached --others --exclude-standard "*.py")'
+help = "Check that typani is used correctly"
+cmd = "typani lint"
 
 [tool.poe.tasks.fix]
-help = "Ruff fixes all safely fixable issues"
+help = "Fix lint issues with ruff, safe fixes only"
 cmd = "ruff check --fix"
 
 [tool.poe.tasks.fix-unsafe]
-help = "Ruff fixes issues should work, but have breaking edgecases (risky)"
+help = "Fix lint issues with ruff, including fixes that may change behavior. Review the result"
 cmd = "ruff check --fix --unsafe-fixes"
 
 [tool.poe.tasks.type]
-help = "Static type checks via basedpyright"
+help = "Check types with basedpyright"
 cmd = "basedpyright"
 
 [tool.poe.tasks.test]
@@ -129,11 +129,11 @@ help = "Open the HTML coverage report from the last `poe test`. Refreshing the p
 cmd = 'python -c "import pathlib, webbrowser; webbrowser.open(pathlib.Path(\"htmlcov/index.html\").resolve().as_uri())"'
 
 [tool.poe.tasks.pre-commit]
-help = "Forwards additional parameters to pre-commit CLI. Eg. `pre-commit install` activates the configured pre-commit-hooks"
+help = "Run pre-commit, for example `poe pre-commit install` to activate the hooks"
 cmd = "pre-commit"
 
 [tool.poe.tasks.update-readme]
-help = "Updates the generated sections in README.md"
+help = "Update the generated sections in README.md"
 cmd = "cog -r README.md"
 
 [tool.pytest]
