@@ -154,6 +154,7 @@ testpaths = ["tests"]
 addopts = ["-v", "--color=yes"]
 
 [tool.coverage.run]
+source = ["src"]
 branch = true
 
 [tool.coverage.report]
