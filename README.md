@@ -117,6 +117,10 @@ Pass either `--token`, or `--username` and `--password`. The environment variabl
 
 Download this repository and run `uv sync` inside of it, and you are ready to go! Run `poe pre-commit install` if you want to activate pre-commit-hooks.
 
+### Release on PyPi
+
+Go to [Workflow: Release](https://github.com/SinTh0r4s/qgis-plugin-build/actions/workflows/pypi-release.yml) and manually start the release workflow with and supply the target version. It will automatically update the changelog, tag the release and publish it on PyPi.
+
 ### Commands
 
 Run these with `poe <command>`. Additional arguments are passed on to the tool, for example `poe format --check`.
